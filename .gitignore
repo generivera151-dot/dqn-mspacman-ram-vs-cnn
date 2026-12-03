@@ -1,0 +1,14 @@
+# Entorno virtual y cachés de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Claves y configuración local
+.env
+.vscode/
+.idea/
+
+# Checkpoints, registros y vídeos (pesados: se generan al entrenar)
+runs/

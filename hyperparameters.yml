@@ -1,0 +1,238 @@
+# Hiperparámetros de los 9 entrenamientos del experimento (3 grupos x 3 semillas).
+# Cada perfil se entrena con:   python agent_cnn.py <perfil> --train
+# o con los lanzadores entrenar_*.bat (las 3 semillas de un grupo, una detrás de otra).
+
+# ======================================================================
+# COMPARACIÓN JUSTA RAM vs CNN (se entrenan con agent_cnn.py)
+# Todo es idéntico salvo la observación (y, por tanto, la red).
+# Se analizan con: python comparacion_final.py
+# ======================================================================
+igual_ram_s1:
+  observacion: ram
+  env_make_params: {obs_type: ram}
+  state_scale: 255
+  env_id: ALE/MsPacman-v5
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1.0
+  epsilon_min: 0.05
+  epsilon_decay_steps: 1000000
+  hidden_dim: 512
+  network_sync_rate: 10000
+  learning_rate_a: 0.0001
+  discount_factor_g: 0.99
+  train_every_steps: 4
+  learning_starts: 50000
+  reward_clip: true
+  life_loss_terminal: true
+  double_dqn: true
+  loss: huber
+  grad_clip: 10
+  checkpoint_every_steps: 250000
+  max_steps: 5000000
+  seed: 1
+
+igual_ram_s2:
+  observacion: ram
+  env_make_params: {obs_type: ram}
+  state_scale: 255
+  env_id: ALE/MsPacman-v5
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1.0
+  epsilon_min: 0.05
+  epsilon_decay_steps: 1000000
+  hidden_dim: 512
+  network_sync_rate: 10000
+  learning_rate_a: 0.0001
+  discount_factor_g: 0.99
+  train_every_steps: 4
+  learning_starts: 50000
+  reward_clip: true
+  life_loss_terminal: true
+  double_dqn: true
+  loss: huber
+  grad_clip: 10
+  checkpoint_every_steps: 250000
+  max_steps: 5000000
+  seed: 2
+
+igual_ram_s3:
+  observacion: ram
+  env_make_params: {obs_type: ram}
+  state_scale: 255
+  env_id: ALE/MsPacman-v5
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1.0
+  epsilon_min: 0.05
+  epsilon_decay_steps: 1000000
+  hidden_dim: 512
+  network_sync_rate: 10000
+  learning_rate_a: 0.0001
+  discount_factor_g: 0.99
+  train_every_steps: 4
+  learning_starts: 50000
+  reward_clip: true
+  life_loss_terminal: true
+  double_dqn: true
+  loss: huber
+  grad_clip: 10
+  checkpoint_every_steps: 250000
+  max_steps: 5000000
+  seed: 3
+
+igual_cnn_s1:
+  observacion: pixeles
+  frame_skip: 4
+  frame_stack: 4
+  noop_max: 0
+  env_id: ALE/MsPacman-v5
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1.0
+  epsilon_min: 0.05
+  epsilon_decay_steps: 1000000
+  hidden_dim: 512
+  network_sync_rate: 10000
+  learning_rate_a: 0.0001
+  discount_factor_g: 0.99
+  train_every_steps: 4
+  learning_starts: 50000
+  reward_clip: true
+  life_loss_terminal: true
+  double_dqn: true
+  loss: huber
+  grad_clip: 10
+  checkpoint_every_steps: 250000
+  max_steps: 5000000
+  seed: 1
+
+igual_cnn_s2:
+  observacion: pixeles
+  frame_skip: 4
+  frame_stack: 4
+  noop_max: 0
+  env_id: ALE/MsPacman-v5
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1.0
+  epsilon_min: 0.05
+  epsilon_decay_steps: 1000000
+  hidden_dim: 512
+  network_sync_rate: 10000
+  learning_rate_a: 0.0001
+  discount_factor_g: 0.99
+  train_every_steps: 4
+  learning_starts: 50000
+  reward_clip: true
+  life_loss_terminal: true
+  double_dqn: true
+  loss: huber
+  grad_clip: 10
+  checkpoint_every_steps: 250000
+  max_steps: 5000000
+  seed: 2
+
+igual_cnn_s3:
+  observacion: pixeles
+  frame_skip: 4
+  frame_stack: 4
+  noop_max: 0
+  env_id: ALE/MsPacman-v5
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1.0
+  epsilon_min: 0.05
+  epsilon_decay_steps: 1000000
+  hidden_dim: 512
+  network_sync_rate: 10000
+  learning_rate_a: 0.0001
+  discount_factor_g: 0.99
+  train_every_steps: 4
+  learning_starts: 50000
+  reward_clip: true
+  life_loss_terminal: true
+  double_dqn: true
+  loss: huber
+  grad_clip: 10
+  checkpoint_every_steps: 250000
+  max_steps: 5000000
+  seed: 3
+
+# ======================================================================
+# RAM CON SU PROPIA CONFIGURACIÓN (la del primer agente de RAM del proyecto)
+# Mismo presupuesto y mismos checkpoints que igual_ram / igual_cnn.
+# Comparar con igual_ram mide el efecto de la CONFIGURACIÓN.
+# ======================================================================
+propia_ram_s1:
+  observacion: ram
+  env_id: ALE/MsPacman-v5
+  env_make_params: {obs_type: ram}
+  state_scale: 255
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1.0
+  epsilon_decay: 0.995
+  epsilon_min: 0.05
+  hidden_dim: 512
+  network_sync_rate: 1000
+  learning_rate_a: 0.0001
+  discount_factor_g: 0.99
+  train_every_steps: 4
+  learning_starts: 10000
+  reward_clip: true
+  loss: mse
+  double_dqn: false
+  life_loss_terminal: false
+  checkpoint_every_steps: 250000
+  max_steps: 5000000
+  seed: 1
+
+propia_ram_s2:
+  observacion: ram
+  env_id: ALE/MsPacman-v5
+  env_make_params: {obs_type: ram}
+  state_scale: 255
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1.0
+  epsilon_decay: 0.995
+  epsilon_min: 0.05
+  hidden_dim: 512
+  network_sync_rate: 1000
+  learning_rate_a: 0.0001
+  discount_factor_g: 0.99
+  train_every_steps: 4
+  learning_starts: 10000
+  reward_clip: true
+  loss: mse
+  double_dqn: false
+  life_loss_terminal: false
+  checkpoint_every_steps: 250000
+  max_steps: 5000000
+  seed: 2
+
+propia_ram_s3:
+  observacion: ram
+  env_id: ALE/MsPacman-v5
+  env_make_params: {obs_type: ram}
+  state_scale: 255
+  replay_memory_size: 100000
+  mini_batch_size: 32
+  epsilon_init: 1.0
+  epsilon_decay: 0.995
+  epsilon_min: 0.05
+  hidden_dim: 512
+  network_sync_rate: 1000
+  learning_rate_a: 0.0001
+  discount_factor_g: 0.99
+  train_every_steps: 4
+  learning_starts: 10000
+  reward_clip: true
+  loss: mse
+  double_dqn: false
+  life_loss_terminal: false
+  checkpoint_every_steps: 250000
+  max_steps: 5000000
+  seed: 3

@@ -1,0 +1,10 @@
+perfil;grupo;tipo;semilla;checkpoints;ultimo_paso;elegido;pasos_elegido;examen_30;validacion_100;error_validacion;prueba_100;error_prueba
+igual_cnn_s1;igual_cnn;CNN;1;20;5000000;runs\igual_cnn_s1_checkpoints\paso03750000.pt;3750000;2965.3;3007.2;55.1;2983.7;51.8
+igual_cnn_s2;igual_cnn;CNN;2;20;5000000;runs\igual_cnn_s2_checkpoints\paso03250000.pt;3250000;2460.7;2514.6;54.6;2532.2;50.9
+igual_cnn_s3;igual_cnn;CNN;3;20;5000000;runs\igual_cnn_s3_checkpoints\paso05000000.pt;5000000;2367.7;2283.7;59.4;2346.7;59.0
+igual_ram_s1;igual_ram;RAM;1;20;5000000;runs\igual_ram_s1_checkpoints\paso03000000.pt;3000000;1966.3;1908.8;29.6;1962.5;35.5
+igual_ram_s2;igual_ram;RAM;2;20;5000000;runs\igual_ram_s2_checkpoints\paso03500000.pt;3500000;1513.7;1437.9;50.1;1522.1;71.7
+igual_ram_s3;igual_ram;RAM;3;20;5000000;runs\igual_ram_s3_checkpoints\paso04750000.pt;4750000;1811.3;1836.1;92.5;1854.1;94.1
+propia_ram_s1;propia_ram;RAM;1;20;5000000;runs\propia_ram_s1_checkpoints\paso03750000.pt;3750000;2090.0;2217.8;56.6;2050.5;72.4
+propia_ram_s2;propia_ram;RAM;2;20;5000000;runs\propia_ram_s2_checkpoints\paso01750000.pt;1750000;1815.3;1651.1;47.0;1792.5;55.9
+propia_ram_s3;propia_ram;RAM;3;20;5000000;runs\propia_ram_s3_checkpoints\paso04000000.pt;4000000;1830.3;1923.5;70.6;1891.8;84.5
