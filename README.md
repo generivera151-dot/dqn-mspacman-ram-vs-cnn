@@ -32,13 +32,50 @@ entrenamiento.
 
 ## Diseño experimental
 
+Cada agente se define por dos cosas que se pueden cambiar por separado: **lo que observa**
+(la RAM o la pantalla, con la red que la procesa) y **la configuración** con la que se entrena,
+es decir, sus hiperparámetros. El nombre de cada grupo dice las dos:
+*RAM · config. común* significa "observa la RAM y se entrena con la configuración común".
+
+### Los tres grupos
+
+| Grupo | Observa | Red | Configuración | Perfiles | Sirve para medir |
+|---|---|---|---|---|---|
+| RAM · config. común | 128 bytes de la RAM | Densa, 512 unidades (`dqn.py`) | Común | `igual_ram_s1…s3` | Referencia |
+| RAM · config. propia | 128 bytes de la RAM | Densa, 512 unidades (`dqn.py`) | Propia | `propia_ram_s1…s3` | El efecto de la **configuración** |
+| CNN · config. común | 4 imágenes de 84×84 en gris | Convolucional (DeepMind, Nature 2015) | Común | `igual_cnn_s1…s3` | El efecto de **lo que observa** |
+
+- **RAM común frente a CNN común:** misma configuración, distinta observación.
+- **RAM común frente a RAM propia:** misma observación, distinta configuración. Responde a la
+  objeción de que la RAM pudiera perder por recibir una configuración pensada para la CNN.
+
+### Las dos configuraciones
+
+- **Propia:** la del primer agente de Ms. Pac-Man del proyecto, adaptada de un ejercicio previo
+  con CartPole. Fue la base de todos los experimentos exploratorios con RAM (no incluidos en
+  este repositorio). Se llama "propia" porque es la que el agente de RAM tenía originalmente.
+- **Común:** la configuración habitual de DQN para Atari con imágenes, preparada para la CNN.
+  Equivale a la propia más tres mejoras (perder una vida cuenta como final, Double DQN y
+  pérdida Huber) y otros ajustes propios del trabajo con imágenes. Se llama "común" porque en
+  este experimento la comparten la CNN y un grupo de RAM.
+
+| Ajuste | Qué significa | Propia | Común |
+|---|---|---|---|
+| Exploración ε | Proporción de acciones al azar; empieza en 1 y baja hasta 0,05 | × 0,995 al final de cada partida (llega a 0,05 en unas 600 partidas) | En línea recta durante el primer millón de pasos |
+| Red objetivo | Copia fija de la red usada como referencia estable | Se sincroniza cada 1.000 pasos | Cada 10.000 pasos |
+| Pérdida | Fórmula con la que la red mide su error | MSE (error al cuadrado) | Huber, con recorte del gradiente en 10 |
+| Double DQN | Corrige la tendencia a sobreestimar el valor de las acciones | No | Sí |
+| Perder una vida | Si cuenta como final del episodio para aprender | No | Sí |
+| Inicio del aprendizaje | Pasos jugados solo para llenar la memoria | 10.000 | 50.000 |
+
+Idéntico en las dos: memoria de 100.000 transiciones, lotes de 32, tasa de aprendizaje 0,0001
+(Adam), γ = 0,99, una actualización cada 4 pasos, recompensas recortadas a su signo y capa oculta
+de 512 unidades.
+
+### Entrenamiento y evaluación
+
 - **9 entrenamientos:** 3 grupos × 3 semillas, cada uno de **5 M pasos** (20 M fotogramas),
-  con el mismo código (`agent_cnn.py`).
-- **Lo único que cambia entre RAM y CNN** es la observación y la red que la procesa: una red
-  densa para la RAM y la CNN de DeepMind (Nature, 2015) para los píxeles. Memoria de repetición,
-  exploración, Double DQN, pérdida Huber, etc. son idénticos.
-- **Un tercer grupo** usa la RAM con su configuración original, para separar el efecto de la
-  **entrada** del de la **configuración**.
+  con el mismo código (`agent_cnn.py`) y un checkpoint cada 250.000 pasos (20 por entrenamiento).
 - **Evaluación en tres fases con partidas distintas**, para evitar la "maldición del ganador":
   1. **Examen** (semillas 1000–1029): los 20 checkpoints de cada entrenamiento.
   2. **Validación** (semillas 2000–2099): los 3 mejores; se elige uno por semilla.
