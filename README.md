@@ -4,6 +4,11 @@
 
 [![Tests](https://github.com/generivera151-dot/dqn-mspacman-ram-vs-cnn/actions/workflows/tests.yml/badge.svg)](https://github.com/generivera151-dot/dqn-mspacman-ram-vs-cnn/actions/workflows/tests.yml)
 
+<p align="center">
+  <img src="resultados/ram_vs_cnn.gif" width="640" alt="El agente de RAM y el de CNN juegan la misma partida, lado a lado">
+  <br><em>La misma partida, dos agentes: RAM (izquierda) frente a CNN (derecha), al doble de velocidad.</em>
+</p>
+
 Experimento controlado de aprendizaje por refuerzo profundo: dos agentes DQN aprenden a jugar
 a **Ms. Pac-Man** (Atari 2600). Uno observa los **128 bytes de la RAM** del juego y el otro
 **la pantalla**, mediante una red convolucional (CNN).
@@ -33,6 +38,11 @@ semillas de entrenamiento independientes.
 
 Conclusión: la **representación de entrada** pesa mucho más que la configuración de
 entrenamiento.
+
+<p align="center">
+  <img src="resultados/aprendizaje_cnn.gif" width="360" alt="El agente CNN juega la misma partida en distintos momentos del entrenamiento">
+  <br><em>Cómo aprende la CNN (igual_cnn_s1): la misma partida tras 0,25 M, 1 M, 3 M y 3,75 M pasos de entrenamiento.</em>
+</p>
 
 ## Diseño experimental
 
@@ -126,7 +136,7 @@ regenerar la figura sin entrenar nada.
 | `figura_tesis.py` | Genera la figura de resultados a partir de los CSV. |
 | `grabar_aprendizaje.py` | Vídeos: cómo aprende un agente y RAM frente a CNN en la misma partida. |
 | `prueba_entorno.py` | Comprueba que el juego funciona (una partida al azar). |
-| `resultados/` | Figura final (PNG y PDF) y los CSV con todas las evaluaciones. |
+| `resultados/` | Figura final (PNG y PDF), los CSV con todas las evaluaciones y los GIF de las partidas. |
 | `tests/` | Tests ligeros con pytest: perfiles, redes, figura y que el entorno sea idéntico al entrenar y al evaluar. |
 
 ## Limitaciones y trabajo futuro
