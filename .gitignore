@@ -12,3 +12,4 @@ __pycache__/
 
 # Checkpoints, registros y vídeos (pesados: se generan al entrenar)
 runs/
+.pytest_cache/

@@ -1,4 +1,8 @@
+**Español** · [English](README.en.md)
+
 # ¿Píxeles o memoria? DQN en Ms. Pac-Man: RAM frente a CNN
+
+[![Tests](https://github.com/generivera151-dot/dqn-mspacman-ram-vs-cnn/actions/workflows/tests.yml/badge.svg)](https://github.com/generivera151-dot/dqn-mspacman-ram-vs-cnn/actions/workflows/tests.yml)
 
 Experimento controlado de aprendizaje por refuerzo profundo: dos agentes DQN aprenden a jugar
 a **Ms. Pac-Man** (Atari 2600). Uno observa los **128 bytes de la RAM** del juego y el otro
@@ -93,12 +97,13 @@ Con tarjeta NVIDIA, instala PyTorch con CUDA siguiendo [pytorch.org](https://pyt
 
 | Paso | Comando |
 |---|---|
-| Entrenar las 3 semillas de cada grupo | `entrenar_cnn.bat`, `entrenar_ram.bat`, `entrenar_ram_propia.bat` |
+| Entrenar las 3 semillas de cada grupo | `python entrenar.py --grupo cnn`, `--grupo ram`, `--grupo ram_propia` |
 | Examen, validación y prueba final | `python comparacion_final.py` |
 | Figura final | `python figura_tesis.py` |
 | Vídeo de cómo aprende un agente | `python grabar_aprendizaje.py progreso igual_cnn_s1` |
 | Vídeo RAM frente a CNN, misma partida | `python grabar_aprendizaje.py comparar igual_ram_s1 igual_cnn_s1` |
 | Evaluar un modelo suelto | `python evaluar.py <perfil> --modelo <ruta.pt>` |
+| Tests (no entrenan nada; necesitan `pip install -r requirements-dev.txt`) | `pytest` |
 
 Todos los hiperparámetros están en `hyperparameters.yml` (perfiles `igual_*` y `propia_*`).
 Los checkpoints, registros y vídeos se guardan en `runs/`, que no se sube al repositorio
@@ -115,13 +120,14 @@ regenerar la figura sin entrenar nada.
 | `agent_cnn.py` | El agente DQN: entrena y juega, con RAM o con píxeles según el perfil. |
 | `dqn.py` | La red densa que usan los agentes de RAM. |
 | `hyperparameters.yml` | Los 9 perfiles del experimento (`igual_ram_s*`, `igual_cnn_s*`, `propia_ram_s*`). |
-| `entrenar_*.bat` | Lanzadores de Windows: entrenan las 3 semillas de un grupo, una detrás de otra. |
+| `entrenar.py` | Entrena las 3 semillas de un grupo, una detrás de otra (Windows, Linux y Mac). |
 | `comparacion_final.py` | Examen, validación y prueba final de todos los checkpoints, y comparación entre grupos. |
 | `evaluar.py` | Evalúa un modelo suelto con las mismas partidas. |
 | `figura_tesis.py` | Genera la figura de resultados a partir de los CSV. |
 | `grabar_aprendizaje.py` | Vídeos: cómo aprende un agente y RAM frente a CNN en la misma partida. |
 | `prueba_entorno.py` | Comprueba que el juego funciona (una partida al azar). |
 | `resultados/` | Figura final (PNG y PDF) y los CSV con todas las evaluaciones. |
+| `tests/` | Tests ligeros con pytest: perfiles, redes, figura y que el entorno sea idéntico al entrenar y al evaluar. |
 
 ## Limitaciones y trabajo futuro
 
