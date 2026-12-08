@@ -22,13 +22,13 @@ independent training seeds.
 | Group | Observation | Configuration | Final test |
 |---|---|---|---|
 | **CNN · common config.** | 4 grayscale 84×84 frames | Common | **2,620.9 ± 189.2** |
-| RAM · own config. | 128 bytes of RAM | Own | 1,911.6 ± 75.1 |
+| RAM · original config. | 128 bytes of RAM | Original | 1,911.6 ± 75.1 |
 | RAM · common config. | 128 bytes of RAM | Common | 1,779.6 ± 132.5 |
 | Random agent | — | — | 245.1 |
 
 - **CNN vs RAM (common config.):** +841 points, Welch's t = 3.64, p = 0.026, Cohen's d ≈ 3.
-- **CNN vs RAM (own config.):** +709 points, p = 0.049.
-- **RAM own vs RAM common:** +132 points, p = 0.45, no demonstrable difference.
+- **CNN vs RAM (original config.):** +709 points, p = 0.049.
+- **RAM original vs RAM common:** +132 points, p = 0.45, no demonstrable difference.
 
 Conclusion: the **input representation** matters much more than the training configuration.
 
@@ -44,24 +44,24 @@ trained with, that is, its hyperparameters. Each group's name states both:
 | Group | Observes | Network | Configuration | Profiles | Measures |
 |---|---|---|---|---|---|
 | RAM · common config. | 128 bytes of RAM | Dense, 512 units (`dqn.py`) | Common | `igual_ram_s1…s3` | Baseline |
-| RAM · own config. | 128 bytes of RAM | Dense, 512 units (`dqn.py`) | Own | `propia_ram_s1…s3` | The effect of the **configuration** |
+| RAM · original config. | 128 bytes of RAM | Dense, 512 units (`dqn.py`) | Original | `propia_ram_s1…s3` | The effect of the **configuration** |
 | CNN · common config. | 4 grayscale 84×84 frames | Convolutional (DeepMind, Nature 2015) | Common | `igual_cnn_s1…s3` | The effect of **what it observes** |
 
 - **RAM common vs CNN common:** same configuration, different observation.
-- **RAM common vs RAM own:** same observation, different configuration. Answers the objection
+- **RAM common vs RAM original:** same observation, different configuration. Answers the objection
   that the RAM agent might lose because it was given a configuration designed for the CNN.
 
 ### The two configurations
 
-- **Own:** the one used by the project's first Ms. Pac-Man agent, adapted from an earlier
+- **Original:** the one used by the project's first Ms. Pac-Man agent, adapted from an earlier
   CartPole exercise. It was the basis for all the exploratory RAM experiments (not included in
-  this repository). It is called "own" because it is the one the RAM agent originally had.
-- **Common:** the usual DQN configuration for Atari with images, prepared for the CNN. It
-  equals the own configuration plus three improvements (losing a life counts as the end, Double
+  this repository). It is called "original" because it is the one the RAM agent originally had.
+- **Common:** the usual DQN configuration for Atari with images, prepared for the CNN. It is
+  the original configuration plus three improvements (losing a life counts as the end, Double
   DQN and Huber loss) and other adjustments typical of working with images. It is called
   "common" because in this experiment it is shared by the CNN and one RAM group.
 
-| Setting | What it means | Own | Common |
+| Setting | What it means | Original | Common |
 |---|---|---|---|
 | Exploration ε | Share of random actions; starts at 1 and goes down to 0.05 | × 0.995 at the end of each game (reaches 0.05 after about 600 games) | Linearly over the first million steps |
 | Target network | Frozen copy of the network used as a stable reference | Synced every 1,000 steps | Every 10,000 steps |
@@ -78,9 +78,9 @@ Identical in both: memory of 100,000 transitions, batches of 32, learning rate 0
 - **9 training runs:** 3 groups × 3 seeds, each of **5 M steps** (20 M frames), with the same
   code (`agent_cnn.py`) and a checkpoint every 250,000 steps (20 per run).
 - **Three-phase evaluation with different games**, to avoid the "winner's curse":
-  1. **Exam** (seeds 1000–1029): the 20 checkpoints of each run.
+  1. **Screening** (seeds 1000–1029): the 20 checkpoints of each run.
   2. **Validation** (seeds 2000–2099): the top 3; one is chosen per seed.
-  3. **Final test** (seeds 3000–3099): only the chosen one. This is the reported figure.
+  3. **Final test** (seeds 3000–3099): only the chosen one. This is the reported score.
 
 ## How to reproduce it
 
@@ -95,7 +95,7 @@ With an NVIDIA card, install PyTorch with CUDA following [pytorch.org](https://p
 | Step | Command |
 |---|---|
 | Train the 3 seeds of each group | `python entrenar.py --grupo cnn`, `--grupo ram`, `--grupo ram_propia` |
-| Exam, validation and final test | `python comparacion_final.py` |
+| Screening, validation and final test | `python comparacion_final.py` |
 | Final figure | `python figura_tesis.py` |
 | Video of how an agent learns | `python grabar_aprendizaje.py progreso igual_cnn_s1` |
 | Video of RAM vs CNN, same game | `python grabar_aprendizaje.py comparar igual_ram_s1 igual_cnn_s1` |
@@ -105,9 +105,9 @@ With an NVIDIA card, install PyTorch with CUDA following [pytorch.org](https://p
 All hyperparameters are in `hyperparameters.yml` (profiles `igual_*` and `propia_*`).
 Checkpoints, logs and videos are saved in `runs/`, which is not uploaded to the repository
 because it takes several GB. `resultados/` holds the figure (PNG and PDF) and the CSVs with all
-the evaluations: `comparacion_cache.csv` (every exam, validation and test) and
+the evaluations: `comparacion_cache.csv` (every screening, validation and test) and
 `comparacion_final.csv` (the chosen checkpoint of each seed). With them you can check the
-figures and regenerate the plot without training anything.
+numbers and regenerate the plot without training anything.
 
 ## Repository structure
 
@@ -117,7 +117,7 @@ figures and regenerate the plot without training anything.
 | `dqn.py` | The dense network used by the RAM agents. |
 | `hyperparameters.yml` | The experiment's 9 profiles (`igual_ram_s*`, `igual_cnn_s*`, `propia_ram_s*`). |
 | `entrenar.py` | Trains the 3 seeds of a group, one after another (Windows, Linux and Mac). |
-| `comparacion_final.py` | Exam, validation and final test of all checkpoints, and comparison between groups. |
+| `comparacion_final.py` | Screening, validation and final test of all checkpoints, and comparison between groups. |
 | `evaluar.py` | Evaluates a single model on the same games. |
 | `figura_tesis.py` | Generates the results figure from the CSVs. |
 | `grabar_aprendizaje.py` | Videos: how an agent learns, and RAM vs CNN on the same game. |
