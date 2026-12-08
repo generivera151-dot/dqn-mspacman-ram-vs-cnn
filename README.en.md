@@ -4,6 +4,11 @@
 
 [![Tests](https://github.com/generivera151-dot/dqn-mspacman-ram-vs-cnn/actions/workflows/tests.yml/badge.svg)](https://github.com/generivera151-dot/dqn-mspacman-ram-vs-cnn/actions/workflows/tests.yml)
 
+<p align="center">
+  <img src="resultados/ram_vs_cnn.gif" width="640" alt="The RAM agent and the CNN agent play the same game side by side">
+  <br><em>Same game, two agents: RAM (left) vs CNN (right), at double speed.</em>
+</p>
+
 A controlled deep reinforcement learning experiment: two DQN agents learn to play
 **Ms. Pac-Man** (Atari 2600). One observes the game's **128 bytes of RAM** and the other
 **the screen**, through a convolutional neural network (CNN).
@@ -31,6 +36,11 @@ independent training seeds.
 - **RAM original vs RAM common:** +132 points, p = 0.45, no demonstrable difference.
 
 Conclusion: the **input representation** matters much more than the training configuration.
+
+<p align="center">
+  <img src="resultados/aprendizaje_cnn.gif" width="360" alt="The CNN agent plays the same game at different points in training">
+  <br><em>How the CNN learns (igual_cnn_s1): the same game after 0.25 M, 1 M, 3 M and 3.75 M training steps.</em>
+</p>
 
 ## Experimental design
 
@@ -122,7 +132,7 @@ numbers and regenerate the plot without training anything.
 | `figura_tesis.py` | Generates the results figure from the CSVs. |
 | `grabar_aprendizaje.py` | Videos: how an agent learns, and RAM vs CNN on the same game. |
 | `prueba_entorno.py` | Checks that the game works (one random game). |
-| `resultados/` | Final figure (PNG and PDF) and the CSVs with all the evaluations. |
+| `resultados/` | Final figure (PNG and PDF), the CSVs with all the evaluations and the gameplay GIFs. |
 | `tests/` | Lightweight pytest tests: profiles, networks, figure, and that the environment is identical in training and evaluation. |
 
 ## Limitations and future work
